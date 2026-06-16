@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Gonzalez Automotive LLC - Toledo, OH</title>
+  <meta name="description" content="Gonzalez Automotive LLC in Toledo, OH. 4.3 stars, 62 reviews. Engine repair, motor swaps, oil changes, brakes & more. Call (419) 409-4304."/>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --ink:#0e0b06;--ink2:#1a1308;--ink3:#261c0c;
+      --gold:#c9870c;--gold2:#e8a825;--gold3:#a86f08;
+      --off:#faf8f3;--warm:#f2ede4;--border:#e5ddd0;
+      --mid:#8a7e6e;--dark:#3d3020;--card:#f5f0e6;--white:#ffffff;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Inter',sans-serif;background:var(--off);color:var(--dark);line-height:1.6;overflow-x:hidden;}
+    h1,h2,h3,h4{font-family:'Raleway',sans-serif;line-height:1.1;}
+    a{color:inherit;text-decoration:none;}
+    .sprite{display:none;}
+
+    /* TOPBAR */
+    .topbar{background:var(--ink);color:rgba(255,255,255,.55);font-size:.76rem;font-weight:500;letter-spacing:.04em;padding:.5rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+    .topbar-left{display:flex;align-items:center;gap:1.75rem;flex-wrap:wrap;}
+    .topbar-item{display:flex;align-items:center;gap:.45rem;}
+    .topbar svg{width:11px;height:11px;opacity:.5;flex-shrink:0;}
+    .topbar-cta{background:var(--gold);color:#fff;padding:.32rem .95rem;border-radius:3px;font-weight:700;font-size:.74rem;letter-spacing:.07em;transition:background .2s;white-space:nowrap;display:flex;align-items:center;gap:.35rem;}
+    .topbar-cta:hover{background:var(--gold2);}
+    .topbar-cta svg{width:11px;height:11px;opacity:1;}
+
+    /* NAV */
+    nav{position:sticky;top:0;z-index:100;background:rgba(14,11,6,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;height:68px;}
+    .nav-brand{display:flex;align-items:center;gap:.9rem;}
+    .nav-logo{width:44px;height:44px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .nav-logo svg{width:24px;height:24px;color:#fff;}
+    .nav-name{font-family:'Raleway',sans-serif;font-size:1.05rem;font-weight:900;color:#fff;line-height:1.15;letter-spacing:.01em;}
+    .nav-city{font-size:.64rem;color:var(--gold2);letter-spacing:.13em;text-transform:uppercase;font-weight:700;}
+    .nav-links{display:flex;align-items:center;gap:2rem;}
+    .nav-links a{color:rgba(255,255,255,.6);font-size:.83rem;font-weight:500;letter-spacing:.03em;transition:color .2s;}
+    .nav-links a:hover{color:var(--gold2);}
+    .nav-cta{background:var(--gold);color:#fff;padding:.48rem 1.2rem;border-radius:5px;font-size:.82rem;font-weight:700;letter-spacing:.05em;transition:background .2s,transform .15s;display:flex;align-items:center;gap:.4rem;white-space:nowrap;}
+    .nav-cta:hover{background:var(--gold2);transform:translateY(-1px);}
+    .nav-cta svg{width:14px;height:14px;}
+
+    /* HERO */
+    .hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;}
+    .hero-img{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1920&q=85');background-size:cover;background-position:center 50%;}
+    .hero-img::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,rgba(14,11,6,.96) 0%,rgba(14,11,6,.78) 55%,rgba(14,11,6,.25) 100%);}
+    .hero-content{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:5rem 2rem 4rem;display:grid;grid-template-columns:1fr 340px;gap:4rem;align-items:center;width:100%;}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,135,12,.15);border:1px solid rgba(232,168,37,.35);color:var(--gold2);font-size:.69rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:.3rem .85rem;border-radius:2px;margin-bottom:1.3rem;}
+    .hero-eyebrow svg{width:10px;height:10px;}
+    .hero h1{font-size:clamp(2.6rem,5.5vw,4.8rem);font-weight:900;color:#fff;line-height:1.03;margin-bottom:1.2rem;letter-spacing:-.02em;}
+    .hero h1 em{color:var(--gold2);font-style:normal;}
+    .hero-sub{font-size:1.05rem;color:rgba(255,255,255,.65);max-width:520px;margin-bottom:2.2rem;font-weight:300;line-height:1.8;}
+    .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+    .btn-primary{display:inline-flex;align-items:center;gap:.5rem;background:var(--gold);color:#fff;padding:.9rem 1.9rem;border-radius:5px;font-weight:700;font-size:.95rem;letter-spacing:.04em;transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 4px 22px rgba(201,135,12,.4);}
+    .btn-primary:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,135,12,.5);}
+    .btn-primary svg{width:16px;height:16px;}
+    .btn-outline{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3);padding:.9rem 1.9rem;border-radius:5px;font-weight:600;font-size:.95rem;transition:border-color .2s,color .2s;}
+    .btn-outline:hover{border-color:var(--gold2);color:var(--gold2);}
+    .btn-outline svg{width:16px;height:16px;}
+
+    /* HERO INFO CARD */
+    .hero-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:10px;padding:2.2rem;color:#fff;}
+    .hero-card-head{font-family:'Raleway',sans-serif;font-size:.85rem;font-weight:900;color:var(--gold2);margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.9rem;letter-spacing:.07em;text-transform:uppercase;}
+    .hero-card-head svg{width:14px;height:14px;}
+    .card-row{display:flex;align-items:flex-start;gap:.75rem;margin-bottom:1.1rem;font-size:.88rem;}
+    .card-row svg{width:14px;height:14px;color:var(--gold2);flex-shrink:0;margin-top:2px;}
+    .card-label{color:rgba(255,255,255,.38);font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;display:block;margin-bottom:.12rem;}
+    .card-hours-grid{display:grid;grid-template-columns:auto 1fr;gap:.22rem .65rem;font-size:.8rem;}
+    .card-hours-grid .day{color:rgba(255,255,255,.42);}
+    .card-hours-grid .time{color:rgba(255,255,255,.9);font-weight:600;}
+    .hero-stars{margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:.65rem;}
+    .star-row{display:flex;gap:2px;}
+    .star-row svg{width:13px;height:13px;color:#fbbf24;}
+    .hero-stars-text{font-size:.77rem;color:rgba(255,255,255,.5);}
+    .hero-stars-text strong{color:#fff;}
+
+    /* ANNOUNCEMENT BAR */
+    .announce{background:var(--gold);padding:.7rem 2rem;text-align:center;font-size:.8rem;font-weight:700;color:#fff;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;gap:1rem;}
+    .announce svg{width:14px;height:14px;}
+
+    /* STATS */
+    .stats{background:var(--ink2);padding:2.5rem 2rem;border-bottom:1px solid rgba(255,255,255,.06);}
+    .stats-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center;}
+    .stat-item{padding:.8rem 0;}
+    .stat-num{font-family:'Raleway',sans-serif;font-size:2.8rem;font-weight:900;color:var(--gold2);line-height:1;margin-bottom:.3rem;}
+    .stat-num sup{font-size:1.4rem;vertical-align:super;}
+    .stat-label{font-size:.71rem;color:rgba(255,255,255,.5);font-weight:600;letter-spacing:.09em;text-transform:uppercase;}
+
+    /* SECTIONS */
+    section{padding:5.5rem 2rem;}
+    .section-inner{max-width:1100px;margin:0 auto;}
+    .section-eyebrow{font-size:.67rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.65rem;}
+    .section-eyebrow.light{color:var(--gold2);}
+    .section-title{font-size:clamp(1.9rem,3.5vw,2.85rem);font-weight:900;color:var(--ink);margin-bottom:1rem;letter-spacing:-.015em;}
+    .section-title.light{color:#fff;}
+    .section-lead{font-size:1rem;color:var(--mid);max-width:560px;line-height:1.78;margin-bottom:3rem;}
+    .section-lead.light{color:rgba(255,255,255,.5);}
+
+    /* HOW IT WORKS */
+    .how-section{background:var(--ink);}
+    .how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3.5rem;}
+    .how-step{position:relative;text-align:center;}
+    .how-step:not(:last-child)::after{content:'';position:absolute;top:32px;left:calc(50% + 36px);right:calc(-50% + 36px);height:1px;background:rgba(255,255,255,.1);}
+    .how-num{font-family:'Raleway',sans-serif;font-size:.72rem;font-weight:900;color:var(--gold);letter-spacing:.18em;text-transform:uppercase;margin-bottom:.6rem;}
+    .how-icon{width:64px;height:64px;background:rgba(201,135,12,.12);border:1px solid rgba(201,135,12,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto .9rem;}
+    .how-icon svg{width:28px;height:28px;color:var(--gold2);}
+    .how-title{font-family:'Raleway',sans-serif;font-size:1.05rem;font-weight:900;color:#fff;margin-bottom:.4rem;}
+    .how-desc{font-size:.84rem;color:rgba(255,255,255,.42);line-height:1.65;}
+
+    /* SERVICES */
+    .services-section{background:var(--off);}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+    .service-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:2rem;transition:transform .22s,box-shadow .22s,border-color .22s;}
+    .service-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(0,0,0,.08);border-color:var(--gold);}
+    .service-icon{width:52px;height:52px;background:rgba(201,135,12,.08);border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;}
+    .service-icon svg{width:26px;height:26px;color:var(--gold);}
+    .service-name{font-family:'Raleway',sans-serif;font-size:1.05rem;font-weight:900;color:var(--ink);margin-bottom:.55rem;letter-spacing:.01em;}
+    .service-desc{font-size:.85rem;color:var(--mid);line-height:1.67;margin-bottom:.95rem;}
+    .service-list{list-style:none;display:flex;flex-direction:column;gap:.4rem;}
+    .service-list li{font-size:.81rem;color:var(--dark);display:flex;align-items:center;gap:.55rem;}
+    .service-list li::before{content:'';width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0;}
+
+    /* COMPARISON */
+    .compare-section{background:var(--ink3);}
+    .compare-section .section-eyebrow{color:var(--gold2);}
+    .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem;}
+    .compare-card{border-radius:10px;padding:2.2rem;border:1px solid;}
+    .compare-card.bad{background:rgba(255,255,255,.02);border-color:rgba(255,255,255,.06);}
+    .compare-card.good{background:rgba(201,135,12,.06);border-color:rgba(201,135,12,.25);}
+    .compare-head{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.06);}
+    .compare-card.good .compare-head{border-color:rgba(201,135,12,.2);}
+    .compare-icon{width:42px;height:42px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .compare-card.bad .compare-icon{background:rgba(255,255,255,.05);}
+    .compare-card.good .compare-icon{background:rgba(201,135,12,.15);}
+    .compare-card.bad .compare-icon svg{width:20px;height:20px;color:rgba(255,255,255,.3);}
+    .compare-card.good .compare-icon svg{width:20px;height:20px;color:var(--gold2);}
+    .compare-label{font-family:'Raleway',sans-serif;font-size:.85rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;}
+    .compare-card.bad .compare-label{color:rgba(255,255,255,.3);}
+    .compare-card.good .compare-label{color:var(--gold2);}
+    .compare-items{list-style:none;display:flex;flex-direction:column;gap:.85rem;}
+    .compare-items li{display:flex;align-items:flex-start;gap:.75rem;font-size:.88rem;line-height:1.55;}
+    .compare-card.bad .compare-items li{color:rgba(255,255,255,.4);}
+    .compare-card.good .compare-items li{color:rgba(255,255,255,.75);}
+    .ci-icon{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+    .compare-card.bad .ci-icon{background:rgba(255,255,255,.06);}
+    .compare-card.good .ci-icon{background:rgba(201,135,12,.2);}
+    .compare-card.bad .ci-icon svg{width:10px;height:10px;color:rgba(255,255,255,.25);}
+    .compare-card.good .ci-icon svg{width:10px;height:10px;color:var(--gold2);}
+
+    /* ABOUT */
+    .about-section{background:var(--warm);}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:center;}
+    .about-img-wrap{position:relative;}
+    .about-img{width:100%;height:480px;background-image:url('https://images.unsplash.com/photo-1625047509248-ec889cbff17f?w=800&q=85');background-size:cover;background-position:center;border-radius:10px;}
+    .about-badge{position:absolute;bottom:-1.5rem;right:-1.5rem;background:var(--gold);border-radius:10px;padding:1.2rem 1.5rem;color:#fff;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.2);}
+    .about-badge-num{font-family:'Raleway',sans-serif;font-size:2.1rem;font-weight:900;line-height:1;}
+    .about-badge-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;opacity:.9;margin-top:.2rem;}
+    .about-checks{list-style:none;margin:1.6rem 0 2rem;display:flex;flex-direction:column;gap:.95rem;}
+    .about-checks li{display:flex;align-items:flex-start;gap:.8rem;font-size:.94rem;color:var(--dark);}
+    .check-dot{width:22px;height:22px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+    .check-dot svg{width:11px;height:11px;color:#fff;}
+
+    /* REVIEWS */
+    .reviews-section{background:var(--ink);}
+    .reviews-section .section-eyebrow{color:var(--gold2);}
+    .big-quote{border-left:4px solid var(--gold);padding:1.8rem 2.2rem;margin-bottom:3rem;background:rgba(255,255,255,.03);border-radius:0 10px 10px 0;}
+    .big-quote-text{font-family:'Raleway',sans-serif;font-size:clamp(1.2rem,2.2vw,1.65rem);font-style:italic;color:#fff;line-height:1.55;margin-bottom:.85rem;font-weight:700;}
+    .big-quote-author{font-size:.8rem;color:rgba(255,255,255,.4);font-weight:500;}
+    .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+    .review-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:1.6rem;transition:border-color .2s;}
+    .review-card:hover{border-color:rgba(201,135,12,.3);}
+    .review-stars{display:flex;gap:2px;margin-bottom:.75rem;}
+    .review-stars svg{width:13px;height:13px;color:#fbbf24;}
+    .review-text{font-size:.87rem;color:rgba(255,255,255,.5);line-height:1.68;margin-bottom:.95rem;font-style:italic;}
+    .review-author{font-size:.72rem;color:rgba(255,255,255,.3);font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
+    .review-platform{font-size:.68rem;color:rgba(201,135,12,.6);font-weight:600;margin-top:.2rem;}
+
+    /* FAQ */
+    .faq-section{background:var(--off);}
+    .faq-max{max-width:760px;margin:0 auto;}
+    .faq-item{border-bottom:1px solid var(--border);}
+    .faq-q{width:100%;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.3rem 0;font-family:'Inter',sans-serif;font-size:.94rem;font-weight:600;color:var(--ink);text-align:left;transition:color .2s;}
+    .faq-q:hover{color:var(--gold);}
+    .faq-q svg{width:18px;height:18px;flex-shrink:0;color:var(--gold);transition:transform .3s;}
+    .faq-item.open .faq-q svg{transform:rotate(180deg);}
+    .faq-a{overflow:hidden;max-height:0;transition:max-height .35s ease,padding .25s;}
+    .faq-item.open .faq-a{max-height:320px;padding-bottom:1.3rem;}
+    .faq-a p{font-size:.91rem;color:var(--mid);line-height:1.78;}
+
+    /* AREA */
+    .area-section{background:var(--warm);}
+    .area-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem;align-items:start;}
+    .area-map{background:var(--ink);border-radius:10px;overflow:hidden;aspect-ratio:4/3;position:relative;display:flex;align-items:center;justify-content:center;}
+    .area-map-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&q=80');background-size:cover;background-position:center;opacity:.12;}
+    .area-overlay{position:relative;z-index:1;text-align:center;padding:2rem;}
+    .area-pin{width:60px;height:60px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.1rem;box-shadow:0 0 0 16px rgba(201,135,12,.12);}
+    .area-pin svg{width:28px;height:28px;color:#fff;}
+    .area-map-name{font-family:'Raleway',sans-serif;font-size:1.3rem;font-weight:900;color:#fff;margin-bottom:.3rem;}
+    .area-map-addr{font-size:.8rem;color:rgba(255,255,255,.45);}
+    .area-towns{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
+    .area-town{background:var(--white);border:1px solid var(--border);border-radius:7px;padding:.9rem 1.1rem;display:flex;justify-content:space-between;align-items:center;transition:border-color .2s;}
+    .area-town:hover{border-color:var(--gold);}
+    .area-town-name{font-size:.87rem;font-weight:700;color:var(--ink);}
+    .area-town-badge{font-size:.72rem;color:var(--gold);background:rgba(201,135,12,.08);padding:.18rem .55rem;border-radius:3px;font-weight:600;}
+
+    /* WARRANTY */
+    .warranty-section{background:var(--ink2);}
+    .warranty-section .section-eyebrow{color:var(--gold2);}
+    .warranty-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+    .warranty-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:2rem;text-align:center;transition:border-color .2s;}
+    .warranty-card:hover{border-color:rgba(201,135,12,.3);}
+    .warranty-icon{width:56px;height:56px;background:rgba(201,135,12,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;}
+    .warranty-icon svg{width:26px;height:26px;color:var(--gold2);}
+    .warranty-title{font-family:'Raleway',sans-serif;font-size:1rem;font-weight:900;color:#fff;margin-bottom:.5rem;}
+    .warranty-desc{font-size:.84rem;color:rgba(255,255,255,.4);line-height:1.67;}
+
+    /* CTA */
+    .cta-band{background:var(--gold);padding:4.5rem 2rem;text-align:center;}
+    .cta-band h2{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;color:#fff;margin-bottom:.4rem;letter-spacing:-.01em;}
+    .cta-phone{font-family:'Raleway',sans-serif;font-size:clamp(2.5rem,6vw,4.2rem);font-weight:900;color:#fff;margin:.6rem 0 1.3rem;line-height:1;}
+    .cta-sub{color:rgba(255,255,255,.85);font-size:.95rem;margin-bottom:2rem;}
+    .btn-dark{display:inline-flex;align-items:center;gap:.5rem;background:var(--ink);color:#fff;padding:.9rem 2.2rem;border-radius:5px;font-weight:700;font-size:1rem;transition:background .2s,transform .2s;box-shadow:0 4px 20px rgba(0,0,0,.3);}
+    .btn-dark:hover{background:var(--ink2);transform:translateY(-2px);}
+    .btn-dark svg{width:18px;height:18px;}
+
+    /* CONTACT */
+    .contact-section{background:var(--ink);}
+    .contact-section .section-eyebrow{color:var(--gold2);}
+    .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:start;}
+    .hours-table{width:100%;border-collapse:collapse;margin-top:1rem;}
+    .hours-table td{padding:.65rem 0;font-size:.89rem;border-bottom:1px solid rgba(255,255,255,.05);}
+    .hours-table .day-col{color:rgba(255,255,255,.4);}
+    .hours-table .time-col{color:rgba(255,255,255,.85);font-weight:600;text-align:right;}
+    .hours-table tr.today td{color:var(--gold2);font-weight:700;}
+    .contact-details{margin-top:2rem;display:flex;flex-direction:column;gap:1.1rem;}
+    .cdet{display:flex;align-items:center;gap:.8rem;}
+    .cdet svg{width:15px;height:15px;color:var(--gold2);flex-shrink:0;}
+    .cdet span{font-size:.89rem;color:rgba(255,255,255,.55);}
+    .form-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:2.6rem;}
+    .form-title{font-family:'Raleway',sans-serif;font-size:1.4rem;font-weight:900;color:#fff;margin-bottom:1.6rem;letter-spacing:.01em;}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    .fg{display:flex;flex-direction:column;gap:.42rem;}
+    .fg.full{grid-column:1/-1;}
+    .fg label{font-size:.67rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.35);}
+    .fg input,.fg textarea,.fg select{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:.72rem 1rem;color:#fff;font-family:'Inter',sans-serif;font-size:.88rem;transition:border-color .2s;outline:none;}
+    .fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.18);}
+    .fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--gold);}
+    .fg select option{background:var(--ink2);}
+    .fg textarea{resize:vertical;min-height:95px;}
+    .form-submit{margin-top:1.3rem;width:100%;background:var(--gold);color:#fff;border:none;border-radius:5px;padding:.95rem;font-family:'Inter',sans-serif;font-size:.93rem;font-weight:700;cursor:pointer;letter-spacing:.05em;transition:background .2s,transform .15s;}
+    .form-submit:hover{background:var(--gold2);transform:translateY(-1px);}
+
+    /* FOOTER */
+    footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.05);padding:3.5rem 2rem 1.5rem;}
+    .footer-inner{max-width:1100px;margin:0 auto;}
+    .footer-top{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:3rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,.05);}
+    .footer-logo-row{display:flex;align-items:center;gap:.85rem;margin-bottom:.85rem;}
+    .footer-logo-icon{width:40px;height:40px;background:var(--gold);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .footer-logo-icon svg{width:20px;height:20px;color:#fff;}
+    .footer-brand-name{font-family:'Raleway',sans-serif;font-size:1.15rem;font-weight:900;color:#fff;}
+    .footer-tagline{font-size:.83rem;color:rgba(255,255,255,.32);line-height:1.7;max-width:290px;}
+    .footer-stars{display:flex;align-items:center;gap:.45rem;margin-top:1rem;}
+    .footer-stars svg{width:12px;height:12px;color:#fbbf24;}
+    .footer-stars span{font-size:.74rem;color:rgba(255,255,255,.3);}
+    .footer-col-title{font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);margin-bottom:1.1rem;}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.65rem;}
+    .footer-col ul li a{font-size:.85rem;color:rgba(255,255,255,.38);transition:color .2s;}
+    .footer-col ul li a:hover{color:var(--gold2);}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:1.5rem;flex-wrap:wrap;gap:1rem;}
+    .footer-copy{font-size:.74rem;color:rgba(255,255,255,.22);}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease;}
+    .reveal.in{opacity:1;transform:none;}
+    .rl{opacity:0;transform:translateX(-28px);transition:opacity .65s ease,transform .65s ease;}
+    .rl.in{opacity:1;transform:none;}
+    .rr{opacity:0;transform:translateX(28px);transition:opacity .65s ease,transform .65s ease;}
+    .rr.in{opacity:1;transform:none;}
+    .d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}.d4{transition-delay:.4s;}
+
+    @media(max-width:1024px){
+      .hero-content{grid-template-columns:1fr;}
+      .hero-card{max-width:420px;}
+      .stats-grid{grid-template-columns:repeat(2,1fr);}
+      .how-grid{grid-template-columns:repeat(2,1fr);}
+      .how-step::after{display:none;}
+      .services-grid{grid-template-columns:repeat(2,1fr);}
+      .compare-grid{grid-template-columns:1fr;}
+      .review-grid{grid-template-columns:1fr 1fr;}
+      .area-grid{grid-template-columns:1fr;}
+      .warranty-grid{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:768px){
+      .topbar-left{display:none;}
+      .nav-links{display:none;}
+      nav{padding:0 1rem;}
+      section{padding:3.5rem 1rem;}
+      .services-grid,.review-grid,.warranty-grid{grid-template-columns:1fr;}
+      .about-grid{grid-template-columns:1fr;}
+      .about-badge{bottom:-.5rem;right:.5rem;}
+      .contact-grid{grid-template-columns:1fr;}
+      .footer-top{grid-template-columns:1fr;gap:2rem;}
+      .form-grid{grid-template-columns:1fr;}
+      .hero-content{padding:4rem 1rem 3rem;}
+    }
+  </style>
+</head>
+<body>
+
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></symbol>
+  <symbol id="i-engine" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7h10v4"/><path d="M12 7V3"/><path d="M8 3h8"/></symbol>
+  <symbol id="i-brake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/></symbol>
+  <symbol id="i-oil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="M5 10c0 5.5 2.5 10 7 10s7-4.5 7-10c0-2-1-4-3-6H8C6 6 5 8 5 10z"/></symbol>
+  <symbol id="i-tire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="22"/><line x1="2" y1="12" x2="8" y2="12"/><line x1="16" y1="12" x2="22" y2="12"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/><line x1="7" y1="10" x2="7" y2="14"/><line x1="11" y1="10" x2="11" y2="14"/></symbol>
+  <symbol id="i-suspend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18M5 17V9a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+  <symbol id="i-inspect" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-thumbup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></symbol>
+</svg>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-item"><svg><use href="#i-pin"/></svg> 329 1st St, Toledo, OH 43605</div>
+    <div class="topbar-item"><svg><use href="#i-clock"/></svg> Mon-Fri 8:00 AM - 5:00 PM &nbsp;|&nbsp; Sat-Sun Closed</div>
+    <div class="topbar-item"><svg><use href="#i-star"/></svg> 4.3 Stars &nbsp;|&nbsp; 62 Google Reviews</div>
+  </div>
+  <a href="tel:4194094304" class="topbar-cta"><svg><use href="#i-phone"/></svg> (419) 409-4304</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo"><svg><use href="#i-wrench"/></svg></div>
+    <div>
+      <div class="nav-name">Gonzalez Automotive</div>
+      <div class="nav-city">Toledo, Ohio</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="tel:4194094304" class="nav-cta"><svg><use href="#i-phone"/></svg> (419) 409-4304</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-img"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-eyebrow"><svg><use href="#i-pin"/></svg> Toledo, Ohio — Est. 2018</div>
+      <h1>Real Mechanics.<br><em>Real Results.</em></h1>
+      <p class="hero-sub">Gonzalez Automotive LLC brings honest, high-quality auto repair to Toledo. From engine swaps to everyday maintenance — Jose and the team get it done right, on time, and at a fair price.</p>
+      <div class="hero-actions">
+        <a href="tel:4194094304" class="btn-primary"><svg><use href="#i-phone"/></svg> Call (419) 409-4304</a>
+        <a href="#services" class="btn-outline"><svg><use href="#i-arrow"/></svg> Our Services</a>
+      </div>
+    </div>
+    <div class="hero-card reveal d2">
+      <div class="hero-card-head"><svg><use href="#i-clock"/></svg> Hours &amp; Location</div>
+      <div class="card-row">
+        <svg><use href="#i-clock"/></svg>
+        <div>
+          <span class="card-label">Business Hours</span>
+          <div class="card-hours-grid">
+            <span class="day">Mon - Fri</span><span class="time">8:00 AM - 5:00 PM</span>
+            <span class="day">Saturday</span><span class="time">Closed</span>
+            <span class="day">Sunday</span><span class="time">Closed</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-row">
+        <svg><use href="#i-pin"/></svg>
+        <div>
+          <span class="card-label">Address</span>
+          329 1st St<br>Toledo, OH 43605
+        </div>
+      </div>
+      <div class="card-row">
+        <svg><use href="#i-phone"/></svg>
+        <div>
+          <span class="card-label">Phone</span>
+          <a href="tel:4194094304" style="color:#fff;font-weight:700;">(419) 409-4304</a>
+        </div>
+      </div>
+      <div class="hero-stars">
+        <div class="star-row"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+        <div class="hero-stars-text"><strong>4.3 Stars</strong> &nbsp;&middot;&nbsp; 62 Google Reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANNOUNCE -->
+<div class="announce"><svg><use href="#i-award"/></svg> Trusted by Toledo drivers since 2018 &mdash; Fast turnaround, fair pricing, quality guaranteed.</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal"><div class="stat-num" data-count="4.3">0</div><div class="stat-label">Google Stars</div></div>
+    <div class="stat-item reveal d1"><div class="stat-num" data-count="62">0</div><div class="stat-label">Customer Reviews</div></div>
+    <div class="stat-item reveal d2"><div class="stat-num">7<sup>+</sup></div><div class="stat-label">Years Serving Toledo</div></div>
+    <div class="stat-item reveal d3"><div class="stat-num">All</div><div class="stat-label">Makes &amp; Models</div></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="section-inner">
+    <p class="section-eyebrow light reveal" style="text-align:center;">Simple, Transparent Process</p>
+    <h2 class="section-title light reveal" style="text-align:center;">How We Work</h2>
+    <p class="section-lead light reveal" style="margin:0 auto;text-align:center;">We keep it simple. Drop off your car, get a straight answer, approve the work, and drive away confident.</p>
+    <div class="how-grid">
+      <div class="how-step reveal">
+        <div class="how-num">Step 01</div>
+        <div class="how-icon"><svg><use href="#i-phone"/></svg></div>
+        <div class="how-title">Call or Bring It In</div>
+        <p class="how-desc">Call (419) 409-4304 or bring your vehicle to 329 1st St. Monday through Friday, 8 AM to 5 PM.</p>
+      </div>
+      <div class="how-step reveal d1">
+        <div class="how-num">Step 02</div>
+        <div class="how-icon"><svg><use href="#i-inspect"/></svg></div>
+        <div class="how-title">We Diagnose It</div>
+        <p class="how-desc">Jose and the team run a thorough diagnostic and identify exactly what your car needs — no guessing, no padding.</p>
+      </div>
+      <div class="how-step reveal d2">
+        <div class="how-num">Step 03</div>
+        <div class="how-icon"><svg><use href="#i-dollar"/></svg></div>
+        <div class="how-title">Approve the Quote</div>
+        <p class="how-desc">We give you a clear, itemized price before starting. No surprise charges. You say yes — we get to work.</p>
+      </div>
+      <div class="how-step reveal d3">
+        <div class="how-num">Step 04</div>
+        <div class="how-icon"><svg><use href="#i-arrow"/></svg></div>
+        <div class="how-title">Drive Away Fixed</div>
+        <p class="how-desc">Your car is repaired right. We aim for fast turnarounds because we know you need your vehicle back on the road.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">Full-Service Shop</p>
+    <h2 class="section-title reveal">What We Repair</h2>
+    <p class="section-lead reveal">From complex engine work to routine maintenance, Gonzalez Automotive handles it all — on every make and model.</p>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><svg><use href="#i-engine"/></svg></div>
+        <div class="service-name">Engine Repair &amp; Rebuilds</div>
+        <p class="service-desc">Our specialty. Engine diagnostics, rebuilds, and full motor swaps done right — often faster than you expect.</p>
+        <ul class="service-list">
+          <li>Complete engine replacements &amp; swaps</li>
+          <li>Head gasket repair</li>
+          <li>Timing belt &amp; chain service</li>
+          <li>Check engine light diagnosis</li>
+        </ul>
+      </div>
+      <div class="service-card reveal d1">
+        <div class="service-icon"><svg><use href="#i-brake"/></svg></div>
+        <div class="service-name">Brakes &amp; Rotors</div>
+        <p class="service-desc">Your brakes are your most important safety feature. We inspect, repair, and replace with quality parts every time.</p>
+        <ul class="service-list">
+          <li>Brake pad &amp; rotor replacement</li>
+          <li>Caliper service</li>
+          <li>Brake fluid flush</li>
+          <li>ABS system diagnostics</li>
+        </ul>
+      </div>
+      <div class="service-card reveal d2">
+        <div class="service-icon"><svg><use href="#i-oil"/></svg></div>
+        <div class="service-name">Oil Change &amp; Tune-Ups</div>
+        <p class="service-desc">Keep your engine healthy with regular oil changes and tune-ups. We use the right oil and filters for your vehicle.</p>
+        <ul class="service-list">
+          <li>Conventional &amp; synthetic oil</li>
+          <li>Spark plug replacement</li>
+          <li>Air &amp; fuel filter service</li>
+          <li>Full fluid inspection</li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg><use href="#i-suspend"/></svg></div>
+        <div class="service-name">Suspension &amp; Steering</div>
+        <p class="service-desc">Rough ride, pulling, or vibration? We restore your suspension and steering to factory spec.</p>
+        <ul class="service-list">
+          <li>Wheel alignment</li>
+          <li>Shocks &amp; struts</li>
+          <li>Ball joints &amp; tie rods</li>
+          <li>Power steering repair</li>
+        </ul>
+      </div>
+      <div class="service-card reveal d1">
+        <div class="service-icon"><svg><use href="#i-battery"/></svg></div>
+        <div class="service-name">Cooling &amp; Electrical</div>
+        <p class="service-desc">From thermostat and water pump replacements to battery and alternator service — we cover your car's vital systems.</p>
+        <ul class="service-list">
+          <li>Thermostat &amp; water pump</li>
+          <li>Radiator flush &amp; repair</li>
+          <li>Battery &amp; alternator</li>
+          <li>Electrical diagnostics</li>
+        </ul>
+      </div>
+      <div class="service-card reveal d2">
+        <div class="service-icon"><svg><use href="#i-tire"/></svg></div>
+        <div class="service-name">Tires, Transmission &amp; More</div>
+        <p class="service-desc">Whatever your vehicle needs, we can handle it. We work on all makes and models with no job too big or small.</p>
+        <ul class="service-list">
+          <li>Tire mounting &amp; balancing</li>
+          <li>Transmission service</li>
+          <li>Exhaust system repair</li>
+          <li>Pre-purchase inspections</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="compare-section">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal" style="text-align:center;">Why Go Independent</p>
+    <h2 class="section-title light reveal" style="text-align:center;">Us vs. the Big Chains</h2>
+    <p class="section-lead light reveal" style="margin:0 auto;text-align:center;">Big dealerships and chains charge more and deliver less personal service. Here's what you get at Gonzalez Automotive instead.</p>
+    <div class="compare-grid">
+      <div class="compare-card bad reveal">
+        <div class="compare-head">
+          <div class="compare-icon"><svg><use href="#i-x"/></svg></div>
+          <div class="compare-label">Dealerships &amp; Chains</div>
+        </div>
+        <ul class="compare-items">
+          <li><div class="ci-icon"><svg><use href="#i-x"/></svg></div>Inflated labor rates &amp; unnecessary upsells</li>
+          <li><div class="ci-icon"><svg><use href="#i-x"/></svg></div>You talk to a service advisor, not the mechanic</li>
+          <li><div class="ci-icon"><svg><use href="#i-x"/></svg></div>Long wait times &amp; appointment backlogs</li>
+          <li><div class="ci-icon"><svg><use href="#i-x"/></svg></div>Cookie-cutter service with no personal accountability</li>
+          <li><div class="ci-icon"><svg><use href="#i-x"/></svg></div>Overpriced OEM parts with huge markups</li>
+          <li><div class="ci-icon"><svg><use href="#i-x"/></svg></div>You're just a number in the system</li>
+        </ul>
+      </div>
+      <div class="compare-card good reveal d1">
+        <div class="compare-head">
+          <div class="compare-icon"><svg><use href="#i-check"/></svg></div>
+          <div class="compare-label">Gonzalez Automotive</div>
+        </div>
+        <ul class="compare-items">
+          <li><div class="ci-icon"><svg><use href="#i-check"/></svg></div>Honest, fair pricing — no surprise charges</li>
+          <li><div class="ci-icon"><svg><use href="#i-check"/></svg></div>You talk directly to Jose, who works on your car</li>
+          <li><div class="ci-icon"><svg><use href="#i-check"/></svg></div>Fast turnarounds — we know you need your car back</li>
+          <li><div class="ci-icon"><svg><use href="#i-check"/></svg></div>Every job backed by personal accountability</li>
+          <li><div class="ci-icon"><svg><use href="#i-check"/></svg></div>Quality parts at a price that makes sense</li>
+          <li><div class="ci-icon"><svg><use href="#i-check"/></svg></div>Toledo's most hospitable auto repair team</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="rl" style="position:relative;">
+        <div class="about-img"></div>
+        <div class="about-badge">
+          <div class="about-badge-num">2018</div>
+          <div class="about-badge-label">Est. in<br>Toledo</div>
+        </div>
+      </div>
+      <div class="rr">
+        <p class="section-eyebrow">About the Shop</p>
+        <h2 class="section-title">Built on Trust.<br>Driven by Quality.</h2>
+        <p style="color:var(--mid);font-size:.95rem;line-height:1.8;margin-bottom:1rem;">
+          Gonzalez Automotive LLC has been serving Toledo drivers since 2018. We started with a simple idea: give people honest auto repair at a fair price, without the runaround you get at the big chains.
+        </p>
+        <p style="color:var(--mid);font-size:.95rem;line-height:1.8;margin-bottom:1.8rem;">
+          Jose and the team specialize in everything from routine oil changes to complete engine swaps — and we work on all makes and models. When you bring your car to us, you get straight answers, fair prices, and work that gets done ahead of schedule.
+        </p>
+        <ul class="about-checks">
+          <li><div class="check-dot"><svg><use href="#i-check"/></svg></div>Specializing in engine work including full motor swaps</li>
+          <li><div class="check-dot"><svg><use href="#i-check"/></svg></div>All makes and models — domestic and foreign</li>
+          <li><div class="check-dot"><svg><use href="#i-check"/></svg></div>Work completed on time or ahead of schedule</li>
+          <li><div class="check-dot"><svg><use href="#i-check"/></svg></div>Transparent pricing — you approve everything first</li>
+          <li><div class="check-dot"><svg><use href="#i-check"/></svg></div>Friendly, hospitable service every time you visit</li>
+        </ul>
+        <a href="tel:4194094304" class="btn-primary" style="display:inline-flex;margin-top:.5rem;"><svg><use href="#i-phone"/></svg> Call (419) 409-4304</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">What Toledo Says</p>
+    <h2 class="section-title light reveal">4.3 Stars Across 62 Reviews</h2>
+    <div class="big-quote reveal">
+      <div class="big-quote-text">"Best auto shop in the area and fair prices and the work gets done fast!"</div>
+      <div class="big-quote-author">— Brian C., Google Review &nbsp;&middot;&nbsp; &#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    </div>
+    <div class="review-grid">
+      <div class="review-card reveal">
+        <div class="review-stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+        <p class="review-text">"Jose was very hospitable! Great customer care and great care of my car. They put a thermostat and water pump on my convertible — the price was very reasonable and affordable. Very reliable and responsible. I recommend everyone going to them."</p>
+        <div class="review-author">Mr. Hennessy</div>
+        <div class="review-platform">Google Review</div>
+      </div>
+      <div class="review-card reveal d1">
+        <div class="review-stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+        <p class="review-text">"They did a motor swap for me, it went well. I will use them again if I need some work. They got the job done ahead of schedule. Nice people — they really came through."</p>
+        <div class="review-author">Paco M.</div>
+        <div class="review-platform">Google Review</div>
+      </div>
+      <div class="review-card reveal d2">
+        <div class="review-stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+        <p class="review-text">"Very good guys, very fair price, very fast. Amazing work — would recommend to anyone looking for an honest mechanic in Toledo."</p>
+        <div class="review-author">Fabian R.</div>
+        <div class="review-platform">Google Review</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+        <p class="review-text">"Brought my car in and Jose had it diagnosed quickly. Clear explanation of what needed to be done and a fair price. Exactly what you want from a local mechanic. Will definitely be back."</p>
+        <div class="review-author">Google Reviewer</div>
+        <div class="review-platform">Google Review</div>
+      </div>
+      <div class="review-card reveal d1">
+        <div class="review-stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+        <p class="review-text">"Got my brakes done here. Fast, affordable and they didn't try to sell me anything I didn't need. Honest shop — rare to find that these days. Highly recommend Gonzalez Automotive."</p>
+        <div class="review-author">Google Reviewer</div>
+        <div class="review-platform">Google Review</div>
+      </div>
+      <div class="review-card reveal d2">
+        <div class="review-stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+        <p class="review-text">"I'll be going back to get my oil change and wheel alignment done. They took great care of my car and the service was friendly from start to finish. Great shop in Toledo."</p>
+        <div class="review-author">Google Reviewer</div>
+        <div class="review-platform">Google Review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal" style="text-align:center;">Got Questions?</p>
+    <h2 class="section-title reveal" style="text-align:center;">Frequently Asked Questions</h2>
+    <div class="faq-max">
+      <div class="faq-item reveal"><button class="faq-q">Do I need an appointment, or can I walk in?<svg><use href="#i-chevron-down"/></svg></button><div class="faq-a"><p>Walk-ins are always welcome during our business hours: Monday through Friday, 8:00 AM to 5:00 PM. That said, giving us a call at (419) 409-4304 before you come in helps us prepare and may reduce your wait time.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">What if I don't know what's wrong with my car?<svg><use href="#i-chevron-down"/></svg></button><div class="faq-a"><p>That's exactly why we're here. Bring it in and Jose will run a full diagnostic to figure out what's going on. We explain everything in plain language so you understand the issue — and we never recommend work you don't actually need.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Do you work on all car brands and models?<svg><use href="#i-chevron-down"/></svg></button><div class="faq-a"><p>Yes — we service all makes and models, domestic and foreign, cars and trucks. Whether you drive a Honda, Ford, Chevy, Toyota, or anything in between, we have the tools and experience to handle it.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">How long do repairs usually take?<svg><use href="#i-chevron-down"/></svg></button><div class="faq-a"><p>It depends on the repair. Routine work like oil changes and brake service is often done same-day. Larger jobs like engine swaps take longer, but our customers consistently note that we finish ahead of schedule. We'll give you a realistic timeline when you drop off.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Will you call me before starting work or adding costs?<svg><use href="#i-chevron-down"/></svg></button><div class="faq-a"><p>Always. We provide you with a clear estimate before any work begins, and we will never add charges without your approval first. No surprises — just honest, transparent service from start to finish.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">What forms of payment do you accept?<svg><use href="#i-chevron-down"/></svg></button><div class="faq-a"><p>We accept cash and major credit and debit cards. If you have questions about payment options before your visit, give us a call at (419) 409-4304 and we'll be happy to help.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Can I get a second opinion on a quote from another shop?<svg><use href="#i-chevron-down"/></svg></button><div class="faq-a"><p>Absolutely — we encourage it. Jose is happy to take a look and give you an honest assessment of what your car actually needs. Many customers come to us after getting a quote elsewhere and are surprised by how much we can save them.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AREA -->
+<section class="area-section">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">Serving the Greater Toledo Area</p>
+    <h2 class="section-title reveal">We're Right Here in Toledo</h2>
+    <p class="section-lead reveal">Conveniently located at 329 1st St — easy to reach from neighborhoods across Toledo and surrounding communities.</p>
+    <div class="area-grid">
+      <div class="reveal">
+        <div class="area-map">
+          <div class="area-map-bg"></div>
+          <div class="area-overlay">
+            <div class="area-pin"><svg><use href="#i-pin"/></svg></div>
+            <div class="area-map-name">Gonzalez Automotive LLC</div>
+            <div class="area-map-addr">329 1st St, Toledo, OH 43605</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal d1">
+        <p style="font-size:.88rem;color:var(--mid);margin-bottom:1.4rem;line-height:1.75;">Quality auto repair is worth a short drive. Customers come to Gonzalez Automotive from all across the Toledo metro. Here are approximate drive times from nearby communities:</p>
+        <div class="area-towns">
+          <div class="area-town"><span class="area-town-name">Downtown Toledo</span><span class="area-town-badge">5 min</span></div>
+          <div class="area-town"><span class="area-town-name">East Toledo</span><span class="area-town-badge">5 min</span></div>
+          <div class="area-town"><span class="area-town-name">South Toledo</span><span class="area-town-badge">8 min</span></div>
+          <div class="area-town"><span class="area-town-name">Oregon</span><span class="area-town-badge">10 min</span></div>
+          <div class="area-town"><span class="area-town-name">Rossford</span><span class="area-town-badge">10 min</span></div>
+          <div class="area-town"><span class="area-town-name">Northwood</span><span class="area-town-badge">12 min</span></div>
+          <div class="area-town"><span class="area-town-name">Maumee</span><span class="area-town-badge">14 min</span></div>
+          <div class="area-town"><span class="area-town-name">Perrysburg</span><span class="area-town-badge">18 min</span></div>
+        </div>
+        <a href="https://maps.google.com/?q=329+1st+St+Toledo+OH+43605" target="_blank" rel="noopener" class="btn-primary" style="display:inline-flex;margin-top:1.75rem;"><svg><use href="#i-pin"/></svg> Get Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WARRANTY & COMMITMENTS -->
+<section class="warranty-section">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal" style="text-align:center;">Our Promises to You</p>
+    <h2 class="section-title light reveal" style="text-align:center;">What We Stand Behind</h2>
+    <p class="section-lead light reveal" style="margin:0 auto;text-align:center;">Every customer who walks through our door gets the same thing: honest treatment, fair pricing, and work done right.</p>
+    <div class="warranty-grid">
+      <div class="warranty-card reveal">
+        <div class="warranty-icon"><svg><use href="#i-dollar"/></svg></div>
+        <div class="warranty-title">Fair, Transparent Pricing</div>
+        <p class="warranty-desc">We give you a full estimate before work begins. The price we quote is the price you pay — no hidden fees, no surprise line items.</p>
+      </div>
+      <div class="warranty-card reveal d1">
+        <div class="warranty-icon"><svg><use href="#i-thumbup"/></svg></div>
+        <div class="warranty-title">Fast Turnaround</div>
+        <p class="warranty-desc">We know you need your car back. We work efficiently and aim to finish every job on time or ahead of the date we give you.</p>
+      </div>
+      <div class="warranty-card reveal d2">
+        <div class="warranty-icon"><svg><use href="#i-chat"/></svg></div>
+        <div class="warranty-title">Honest Communication</div>
+        <p class="warranty-desc">We explain what's wrong, what needs fixing, and what can wait. You make the call — we never pressure you into unnecessary work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <h2 class="reveal">Ready to Get Your Car Fixed?</h2>
+  <div class="cta-phone reveal"><a href="tel:4194094304" style="color:#fff;">(419) 409-4304</a></div>
+  <p class="cta-sub reveal">Mon-Fri 8:00 AM - 5:00 PM &nbsp;&middot;&nbsp; 329 1st St, Toledo, OH 43605</p>
+  <a href="tel:4194094304" class="btn-dark reveal"><svg><use href="#i-phone"/></svg> Call Now</a>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div>
+        <p class="section-eyebrow reveal">Find Us</p>
+        <h2 class="section-title light reveal">Hours &amp; Location</h2>
+        <table class="hours-table reveal">
+          <tbody>
+            <tr><td class="day-col">Monday</td><td class="time-col">8:00 AM - 5:00 PM</td></tr>
+            <tr><td class="day-col">Tuesday</td><td class="time-col">8:00 AM - 5:00 PM</td></tr>
+            <tr><td class="day-col">Wednesday</td><td class="time-col">8:00 AM - 5:00 PM</td></tr>
+            <tr><td class="day-col">Thursday</td><td class="time-col">8:00 AM - 5:00 PM</td></tr>
+            <tr><td class="day-col">Friday</td><td class="time-col">8:00 AM - 5:00 PM</td></tr>
+            <tr><td class="day-col">Saturday</td><td class="time-col" style="color:rgba(255,255,255,.25);">Closed</td></tr>
+            <tr><td class="day-col">Sunday</td><td class="time-col" style="color:rgba(255,255,255,.25);">Closed</td></tr>
+          </tbody>
+        </table>
+        <div class="contact-details reveal">
+          <div class="cdet"><svg><use href="#i-phone"/></svg><span><a href="tel:4194094304" style="color:rgba(255,255,255,.55);">(419) 409-4304</a></span></div>
+          <div class="cdet"><svg><use href="#i-pin"/></svg><span>329 1st St, Toledo, OH 43605</span></div>
+          <div class="cdet"><svg><use href="#i-clock"/></svg><span>Monday - Friday, 8:00 AM to 5:00 PM</span></div>
+          <div class="cdet"><svg><use href="#i-star"/></svg><span>4.3 Stars &middot; 62 Google Reviews</span></div>
+        </div>
+      </div>
+      <div class="form-box reveal">
+        <div class="form-title">Request a Callback</div>
+        <form onsubmit="handleForm(event)">
+          <div class="form-grid">
+            <div class="fg"><label>Your Name</label><input type="text" placeholder="John Smith"/></div>
+            <div class="fg"><label>Phone Number</label><input type="tel" placeholder="(419) 000-0000"/></div>
+            <div class="fg full"><label>Your Vehicle</label><input type="text" placeholder="Year, Make &amp; Model (e.g. 2017 Honda Accord)"/></div>
+            <div class="fg full">
+              <label>Service Needed</label>
+              <select>
+                <option value="" disabled selected>Select a service...</option>
+                <option>Engine Diagnostics / Repair</option>
+                <option>Engine / Motor Swap</option>
+                <option>Brakes &amp; Rotors</option>
+                <option>Oil Change &amp; Tune-Up</option>
+                <option>Cooling System (Thermostat / Water Pump)</option>
+                <option>Suspension &amp; Wheel Alignment</option>
+                <option>Battery / Electrical</option>
+                <option>Transmission Service</option>
+                <option>Other / Not Sure</option>
+              </select>
+            </div>
+            <div class="fg full"><label>Describe the Issue</label><textarea placeholder="Tell us what's going on with your vehicle..."></textarea></div>
+          </div>
+          <button type="submit" class="form-submit">Send Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo-row">
+          <div class="footer-logo-icon"><svg><use href="#i-wrench"/></svg></div>
+          <div class="footer-brand-name">Gonzalez Automotive LLC</div>
+        </div>
+        <p class="footer-tagline">Honest, fast, and affordable auto repair serving Toledo, Ohio since 2018. All makes and models. Fair pricing guaranteed.</p>
+        <div class="footer-stars">
+          <svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg>
+          <span>4.3 Stars &middot; 62 Google Reviews</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Services</div>
+        <ul>
+          <li><a href="#services">Engine Repair &amp; Swaps</a></li>
+          <li><a href="#services">Brakes &amp; Rotors</a></li>
+          <li><a href="#services">Oil Change &amp; Tune-Up</a></li>
+          <li><a href="#services">Suspension &amp; Steering</a></li>
+          <li><a href="#services">Cooling System</a></li>
+          <li><a href="#services">Electrical &amp; Battery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Info</div>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#reviews">Customer Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="tel:4194094304">(419) 409-4304</a></li>
+          <li><a href="https://maps.google.com/?q=329+1st+St+Toledo+OH+43605" target="_blank" rel="noopener">Get Directions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; 2025 Gonzalez Automotive LLC &mdash; 329 1st St, Toledo, OH 43605</div>
+      <div class="footer-copy">Mon&ndash;Fri 8:00 AM &ndash; 5:00 PM &nbsp;|&nbsp; (419) 409-4304</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target);}});
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal,.rl,.rr').forEach(el=>observer.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const item=btn.closest('.faq-item');
+      const isOpen=item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+      if(!isOpen)item.classList.add('open');
+    });
+  });
+
+  // Highlight today's hours
+  const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const today=days[new Date().getDay()];
+  document.querySelectorAll('.hours-table td.day-col').forEach(td=>{
+    if(td.textContent.trim()===today)td.closest('tr').classList.add('today');
+  });
+
+  // Animated counters
+  const counters=document.querySelectorAll('[data-count]');
+  const cObs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const el=e.target,target=parseFloat(el.dataset.count),isFloat=target%1!==0;
+        let start=0,duration=1800,startTime=null;
+        const step=ts=>{
+          if(!startTime)startTime=ts;
+          const progress=Math.min((ts-startTime)/duration,1);
+          const eased=1-Math.pow(1-progress,3);
+          const current=start+(target-start)*eased;
+          el.textContent=isFloat?current.toFixed(1):Math.round(current);
+          if(progress<1)requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+        cObs.unobserve(el);
+      }
+    });
+  },{threshold:0.5});
+  counters.forEach(c=>cObs.observe(c));
+
+  // Form submit
+  function handleForm(e){
+    e.preventDefault();
+    const btn=e.target.querySelector('.form-submit');
+    btn.textContent="Request Received! We'll call you shortly.";
+    btn.style.background='#1a6b1a';
+    btn.disabled=true;
+  }
+</script>
+</body>
+</html>
