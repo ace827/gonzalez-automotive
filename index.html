@@ -306,6 +306,75 @@
       .form-grid{grid-template-columns:1fr;}
       .hero-content{padding:4rem 1rem 3rem;}
     }
+
+    /* WARNING SIGNS */
+    .signs-section{background:var(--ink3);}
+    .signs-section .section-eyebrow{color:var(--gold2);}
+    .signs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+    .sign-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:1.8rem;display:flex;gap:1.1rem;align-items:flex-start;transition:border-color .22s;}
+    .sign-card:hover{border-color:rgba(201,135,12,.35);}
+    .sign-num{font-family:'Raleway',sans-serif;font-size:2.5rem;font-weight:900;color:rgba(201,135,12,.2);line-height:1;flex-shrink:0;min-width:52px;}
+    .sign-body{}
+    .sign-title{font-family:'Raleway',sans-serif;font-size:.97rem;font-weight:900;color:#fff;margin-bottom:.4rem;}
+    .sign-desc{font-size:.84rem;color:rgba(255,255,255,.42);line-height:1.65;}
+    .sign-cta{display:inline-flex;align-items:center;gap:.35rem;font-size:.75rem;font-weight:700;color:var(--gold2);letter-spacing:.06em;margin-top:.7rem;}
+    .sign-cta svg{width:11px;height:11px;}
+
+    /* BRANDS */
+    .brands-section{background:var(--off);}
+    .brands-intro{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-bottom:3.5rem;}
+    .brands-categories{display:flex;flex-direction:column;gap:2.5rem;}
+    .brand-cat-label{font-size:.67rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.85rem;}
+    .brand-pills{display:flex;flex-wrap:wrap;gap:.6rem;}
+    .brand-pill{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:.5rem 1rem;font-size:.84rem;font-weight:600;color:var(--dark);transition:border-color .2s,color .2s;}
+    .brand-pill:hover{border-color:var(--gold);color:var(--gold);}
+    .brands-note{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:2rem;}
+    .brands-note-title{font-family:'Raleway',sans-serif;font-size:1.1rem;font-weight:900;color:var(--ink);margin-bottom:.75rem;}
+    .brands-note p{font-size:.88rem;color:var(--mid);line-height:1.75;margin-bottom:.75rem;}
+    .brands-note p:last-child{margin-bottom:0;}
+
+    /* MAINTENANCE SCHEDULE */
+    .maint-section{background:var(--ink2);}
+    .maint-section .section-eyebrow{color:var(--gold2);}
+    .maint-timeline{position:relative;margin-top:3rem;display:flex;flex-direction:column;gap:0;}
+    .maint-timeline::before{content:'';position:absolute;left:120px;top:0;bottom:0;width:2px;background:rgba(201,135,12,.15);}
+    .maint-row{display:grid;grid-template-columns:120px 1fr;gap:2rem;padding:1.6rem 0;border-bottom:1px solid rgba(255,255,255,.04);position:relative;}
+    .maint-row:last-child{border-bottom:none;}
+    .maint-row::before{content:'';position:absolute;left:111px;top:50%;transform:translateY(-50%);width:18px;height:18px;background:var(--gold);border-radius:50%;z-index:1;border:3px solid var(--ink2);}
+    .maint-miles{font-family:'Raleway',sans-serif;font-size:.78rem;font-weight:900;color:var(--gold2);letter-spacing:.04em;text-align:right;padding-right:2rem;padding-top:.2rem;line-height:1.3;}
+    .maint-content{padding-left:1.5rem;}
+    .maint-title{font-family:'Raleway',sans-serif;font-size:1rem;font-weight:900;color:#fff;margin-bottom:.3rem;}
+    .maint-items{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.5rem;}
+    .maint-tag{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.55);font-size:.76rem;padding:.22rem .65rem;border-radius:3px;font-weight:500;}
+
+    /* TOLEDO SECTION */
+    .toledo-section{background:var(--warm);}
+    .toledo-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+    .toledo-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:1.8rem;margin-bottom:1.2rem;display:flex;gap:1.1rem;transition:border-color .2s,transform .18s;}
+    .toledo-card:hover{border-color:var(--gold);transform:translateX(4px);}
+    .toledo-card:last-child{margin-bottom:0;}
+    .tc-icon{width:44px;height:44px;background:rgba(201,135,12,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .tc-icon svg{width:22px;height:22px;color:var(--gold);}
+    .tc-title{font-family:'Raleway',sans-serif;font-size:.95rem;font-weight:900;color:var(--ink);margin-bottom:.35rem;}
+    .tc-desc{font-size:.84rem;color:var(--mid);line-height:1.65;}
+    .toledo-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2rem;}
+    .toledo-stat{background:var(--gold);border-radius:10px;padding:1.5rem;text-align:center;color:#fff;}
+    .toledo-stat-num{font-family:'Raleway',sans-serif;font-size:2.2rem;font-weight:900;line-height:1;margin-bottom:.25rem;}
+    .toledo-stat-label{font-size:.69rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;opacity:.9;}
+
+    @media(max-width:1024px){
+      .signs-grid{grid-template-columns:1fr 1fr;}
+      .brands-intro{grid-template-columns:1fr;}
+      .toledo-grid{grid-template-columns:1fr;}
+    }
+    @media(max-width:768px){
+      .signs-grid{grid-template-columns:1fr;}
+      .maint-timeline::before{left:80px;}
+      .maint-row{grid-template-columns:80px 1fr;}
+      .maint-row::before{left:71px;}
+      .maint-miles{font-size:.7rem;}
+    }
+
   </style>
 </head>
 <body>
@@ -537,6 +606,66 @@
   </div>
 </section>
 
+
+<!-- WARNING SIGNS -->
+<section class="signs-section">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal" style="text-align:center;">Don't Wait Until It's Worse</p>
+    <h2 class="section-title light reveal" style="text-align:center;">6 Signs Your Car Needs Attention Now</h2>
+    <p class="section-lead light reveal" style="margin:0 auto;text-align:center;">Ignoring small problems almost always leads to bigger, more expensive repairs. If you notice any of these, give us a call — we'll tell you straight whether it's urgent.</p>
+    <div class="signs-grid">
+      <div class="sign-card reveal">
+        <div class="sign-num">01</div>
+        <div class="sign-body">
+          <div class="sign-title">Dashboard Warning Lights</div>
+          <p class="sign-desc">Check Engine, Oil Pressure, Battery, or Brake lights are not suggestions — they're your car telling you something is wrong right now. Don't tape over it and hope.</p>
+          <a href="tel:4194094304" class="sign-cta"><svg><use href="#i-arrow"/></svg> Call us to diagnose it</a>
+        </div>
+      </div>
+      <div class="sign-card reveal d1">
+        <div class="sign-num">02</div>
+        <div class="sign-body">
+          <div class="sign-title">Grinding, Squealing or Knocking</div>
+          <p class="sign-desc">Grinding when braking means your pads are gone. Squealing could be worn rotors. Knocking from the engine could mean low oil or a serious internal issue. Never ignore sounds.</p>
+          <a href="tel:4194094304" class="sign-cta"><svg><use href="#i-arrow"/></svg> Call us to diagnose it</a>
+        </div>
+      </div>
+      <div class="sign-card reveal d2">
+        <div class="sign-num">03</div>
+        <div class="sign-body">
+          <div class="sign-title">Pulling, Shaking or Vibration</div>
+          <p class="sign-desc">Car pulling left or right often means alignment, tire, or brake issues. Vibration at speed can indicate wheel balance, suspension, or worn CV joints — all worsening with time.</p>
+          <a href="tel:4194094304" class="sign-cta"><svg><use href="#i-arrow"/></svg> Call us to diagnose it</a>
+        </div>
+      </div>
+      <div class="sign-card reveal">
+        <div class="sign-num">04</div>
+        <div class="sign-body">
+          <div class="sign-title">Fluid Puddles Under Your Car</div>
+          <p class="sign-desc">Oil is brown or black. Coolant is green or orange. Transmission fluid is red. Power steering fluid is clear or light brown. Any of these on your driveway needs immediate attention.</p>
+          <a href="tel:4194094304" class="sign-cta"><svg><use href="#i-arrow"/></svg> Call us to diagnose it</a>
+        </div>
+      </div>
+      <div class="sign-card reveal d1">
+        <div class="sign-num">05</div>
+        <div class="sign-body">
+          <div class="sign-title">Hard to Start or Won't Start</div>
+          <p class="sign-desc">Slow cranking, clicking sounds, or intermittent no-starts usually point to a battery, alternator, or starter issue. These failures rarely give much warning — get it checked before you're stranded.</p>
+          <a href="tel:4194094304" class="sign-cta"><svg><use href="#i-arrow"/></svg> Call us to diagnose it</a>
+        </div>
+      </div>
+      <div class="sign-card reveal d2">
+        <div class="sign-num">06</div>
+        <div class="sign-body">
+          <div class="sign-title">Burning Smell or Smoke</div>
+          <p class="sign-desc">Burning rubber, oil, or a sweet smell from the vents are all serious signals. White smoke from the exhaust may mean a blown head gasket. Blue or black smoke means engine oil or fuel burning. Don't drive it — call us.</p>
+          <a href="tel:4194094304" class="sign-cta"><svg><use href="#i-arrow"/></svg> Call us to diagnose it</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- COMPARISON -->
 <section class="compare-section">
   <div class="section-inner">
@@ -576,6 +705,69 @@
   </div>
 </section>
 
+
+<!-- BRANDS -->
+<section class="brands-section">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">Every Make. Every Model.</p>
+    <h2 class="section-title reveal">We Work on Them All</h2>
+    <div class="brands-intro">
+      <div class="brands-categories reveal">
+        <div>
+          <div class="brand-cat-label">Domestic Vehicles</div>
+          <div class="brand-pills">
+            <span class="brand-pill">Chevrolet</span>
+            <span class="brand-pill">Ford</span>
+            <span class="brand-pill">Dodge</span>
+            <span class="brand-pill">RAM</span>
+            <span class="brand-pill">GMC</span>
+            <span class="brand-pill">Jeep</span>
+            <span class="brand-pill">Buick</span>
+            <span class="brand-pill">Cadillac</span>
+            <span class="brand-pill">Chrysler</span>
+            <span class="brand-pill">Lincoln</span>
+          </div>
+        </div>
+        <div>
+          <div class="brand-cat-label">Import &amp; Foreign Vehicles</div>
+          <div class="brand-pills">
+            <span class="brand-pill">Toyota</span>
+            <span class="brand-pill">Honda</span>
+            <span class="brand-pill">Nissan</span>
+            <span class="brand-pill">Hyundai</span>
+            <span class="brand-pill">Kia</span>
+            <span class="brand-pill">Mazda</span>
+            <span class="brand-pill">Subaru</span>
+            <span class="brand-pill">Volkswagen</span>
+            <span class="brand-pill">BMW</span>
+            <span class="brand-pill">Mercedes-Benz</span>
+            <span class="brand-pill">Audi</span>
+            <span class="brand-pill">Mitsubishi</span>
+          </div>
+        </div>
+        <div>
+          <div class="brand-cat-label">Trucks &amp; SUVs</div>
+          <div class="brand-pills">
+            <span class="brand-pill">Ford F-150 / F-250</span>
+            <span class="brand-pill">Chevy Silverado</span>
+            <span class="brand-pill">RAM 1500 / 2500</span>
+            <span class="brand-pill">GMC Sierra</span>
+            <span class="brand-pill">Toyota Tacoma / Tundra</span>
+            <span class="brand-pill">Jeep Wrangler / Cherokee</span>
+          </div>
+        </div>
+      </div>
+      <div class="brands-note reveal d1">
+        <div class="brands-note-title">Not sure if we can help with your vehicle?</div>
+        <p>If it has an engine and four wheels, chances are we've worked on it. We use professional-grade diagnostic equipment compatible with all OBD-II vehicles — which covers virtually every car and truck made after 1996.</p>
+        <p>For older classics or specialty vehicles, give us a call at <a href="tel:4194094304" style="color:var(--gold);font-weight:700;">(419) 409-4304</a> and Jose will let you know what we can do.</p>
+        <p style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.82rem;color:var(--mid);">We repair cars, pickups, minivans, crossovers, and SUVs — both 2WD and 4WD. We do not service heavy-duty commercial trucks or large RVs at this time.</p>
+        <a href="tel:4194094304" class="btn-primary" style="display:inline-flex;margin-top:1.2rem;font-size:.85rem;padding:.7rem 1.4rem;"><svg><use href="#i-phone"/></svg> Ask About Your Vehicle</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ABOUT -->
 <section class="about-section" id="about">
   <div class="section-inner">
@@ -605,6 +797,62 @@
         </ul>
         <a href="tel:4194094304" class="btn-primary" style="display:inline-flex;margin-top:.5rem;"><svg><use href="#i-phone"/></svg> Call (419) 409-4304</a>
       </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- MAINTENANCE SCHEDULE -->
+<section class="maint-section">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">Preventive Care Saves You Money</p>
+    <h2 class="section-title light reveal">Recommended Maintenance Schedule</h2>
+    <p class="section-lead light reveal">Your owner's manual is the gold standard, but here's a general guide for most vehicles. Staying on top of these intervals keeps small costs small — and prevents the big surprises.</p>
+    <div class="maint-timeline">
+      <div class="maint-row reveal">
+        <div class="maint-miles">Every<br>3K–5K<br>miles</div>
+        <div class="maint-content">
+          <div class="maint-title">Oil &amp; Filter Change</div>
+          <p style="font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.65;">The single most important maintenance item. Fresh oil protects engine internals, prevents sludge buildup, and keeps everything cool. Synthetic oil can extend this interval — ask us what's right for your vehicle.</p>
+          <div class="maint-items"><span class="maint-tag">Conventional Oil</span><span class="maint-tag">Synthetic Oil</span><span class="maint-tag">Filter Replacement</span><span class="maint-tag">Fluid Top-Off</span></div>
+        </div>
+      </div>
+      <div class="maint-row reveal">
+        <div class="maint-miles">Every<br>12K–15K<br>miles</div>
+        <div class="maint-content">
+          <div class="maint-title">Tire Rotation &amp; Air Filter</div>
+          <p style="font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.65;">Rotating your tires evens out wear and extends their life. Air filter replacements keep your engine breathing clean — a clogged filter drops fuel economy and performance noticeably.</p>
+          <div class="maint-items"><span class="maint-tag">Tire Rotation</span><span class="maint-tag">Air Filter</span><span class="maint-tag">Cabin Filter</span><span class="maint-tag">Tire Pressure Check</span></div>
+        </div>
+      </div>
+      <div class="maint-row reveal">
+        <div class="maint-miles">Every<br>25K–30K<br>miles</div>
+        <div class="maint-content">
+          <div class="maint-title">Brake Inspection &amp; Fuel System</div>
+          <p style="font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.65;">Brake pads wear at different rates depending on driving habits. A brake inspection at 25K–30K confirms you have enough life left — and catches rotor wear before it becomes a rotor replacement. Fuel filter service keeps your injectors clean.</p>
+          <div class="maint-items"><span class="maint-tag">Brake Pad Check</span><span class="maint-tag">Rotor Inspection</span><span class="maint-tag">Fuel Filter</span><span class="maint-tag">Brake Fluid Test</span></div>
+        </div>
+      </div>
+      <div class="maint-row reveal">
+        <div class="maint-miles">Every<br>50K–60K<br>miles</div>
+        <div class="maint-content">
+          <div class="maint-title">Spark Plugs, Belts &amp; Coolant</div>
+          <p style="font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.65;">Spark plugs degrade slowly — a misfiring engine wastes fuel and can damage your catalytic converter. Timing belts and serpentine belts have a finite lifespan, and a broken timing belt can destroy your engine entirely. A coolant flush prevents corrosion and overheating.</p>
+          <div class="maint-items"><span class="maint-tag">Spark Plugs</span><span class="maint-tag">Timing Belt Check</span><span class="maint-tag">Serpentine Belt</span><span class="maint-tag">Coolant Flush</span><span class="maint-tag">Thermostat Check</span></div>
+        </div>
+      </div>
+      <div class="maint-row reveal">
+        <div class="maint-miles">Every<br>75K–100K<br>miles</div>
+        <div class="maint-content">
+          <div class="maint-title">Transmission, Suspension &amp; Full Inspection</div>
+          <p style="font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.65;">High-mileage vehicles need a thorough inspection of everything. Transmission fluid breaks down and loses its protective properties. Suspension components — shocks, struts, ball joints, and control arm bushings — wear out and affect handling and safety. We'll give you a full picture of your vehicle's health.</p>
+          <div class="maint-items"><span class="maint-tag">Transmission Fluid</span><span class="maint-tag">Shocks &amp; Struts</span><span class="maint-tag">Ball Joints</span><span class="maint-tag">Wheel Alignment</span><span class="maint-tag">Full Inspection</span><span class="maint-tag">Hose &amp; Belt Check</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;" class="reveal">
+      <p style="font-size:.88rem;color:rgba(255,255,255,.35);margin-bottom:1.2rem;">Not sure where your vehicle stands? We'll do a full inspection and tell you exactly what's due.</p>
+      <a href="tel:4194094304" class="btn-primary"><svg><use href="#i-phone"/></svg> Schedule an Inspection</a>
     </div>
   </div>
 </section>
@@ -706,6 +954,74 @@
           <div class="area-town"><span class="area-town-name">Perrysburg</span><span class="area-town-badge">18 min</span></div>
         </div>
         <a href="https://maps.google.com/?q=329+1st+St+Toledo+OH+43605" target="_blank" rel="noopener" class="btn-primary" style="display:inline-flex;margin-top:1.75rem;"><svg><use href="#i-pin"/></svg> Get Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TOLEDO ROADS -->
+<section class="toledo-section">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">Toledo's Roads Are Tough on Cars</p>
+    <h2 class="section-title reveal">We Know What Ohio Does to Your Vehicle</h2>
+    <p class="section-lead reveal">Toledo winters, humid summers, and the worst potholes in the Midwest create specific wear patterns we see every day. Here's what to watch for if you drive in the Toledo area.</p>
+    <div class="toledo-grid">
+      <div class="rr">
+        <div class="toledo-card">
+          <div class="tc-icon"><svg><use href="#i-engine"/></svg></div>
+          <div>
+            <div class="tc-title">Ohio Winters &amp; Cold Starts</div>
+            <p class="tc-desc">Sub-zero temperatures in Toledo thicken oil and strain batteries. Cold starts put maximum stress on engines and can crack seals. If your car struggles to start in winter, your battery and starter should be checked before you end up stranded.</p>
+          </div>
+        </div>
+        <div class="toledo-card">
+          <div class="tc-icon"><svg><use href="#i-suspend"/></svg></div>
+          <div>
+            <div class="tc-title">Potholes &amp; Suspension Damage</div>
+            <p class="tc-desc">Toledo and I-75 are notoriously rough. Repeated pothole impacts knock wheels out of alignment, damage shocks and struts, and crack ball joints. If your car pulls to one side or rides rough, bring it in for a suspension check before minor damage becomes major.</p>
+          </div>
+        </div>
+        <div class="toledo-card">
+          <div class="tc-icon"><svg><use href="#i-shield"/></svg></div>
+          <div>
+            <div class="tc-title">Road Salt &amp; Rust</div>
+            <p class="tc-desc">Ohio roads are heavily salted from November through March. Salt accelerates rust on brake lines, exhaust systems, undercarriage components, and fuel lines. We inspect these areas on every vehicle and flag any early corrosion before it becomes a safety issue.</p>
+          </div>
+        </div>
+        <div class="toledo-card">
+          <div class="tc-icon"><svg><use href="#i-oil"/></svg></div>
+          <div>
+            <div class="tc-title">Summer Heat &amp; Cooling Systems</div>
+            <p class="tc-desc">Toledo summers push engine cooling systems hard. Overheating is one of the most expensive failures you can experience — a blown head gasket can total an otherwise good engine. We service thermostats, water pumps, radiators, and coolant fluid before they leave you on the side of the road.</p>
+          </div>
+        </div>
+      </div>
+      <div class="rl">
+        <p style="font-size:.95rem;color:var(--mid);line-height:1.8;margin-bottom:2rem;">Toledo drivers face a unique combination of weather extremes, poor road surfaces, and high-humidity summers that accelerate wear on specific vehicle systems. Our team sees these patterns every single week and knows what to look for before problems escalate.</p>
+        <div class="toledo-stat-grid">
+          <div class="toledo-stat reveal">
+            <div class="toledo-stat-num">-7&deg;F</div>
+            <div class="toledo-stat-label">Toledo Average Winter Low</div>
+          </div>
+          <div class="toledo-stat reveal d1">
+            <div class="toledo-stat-num">87&deg;F</div>
+            <div class="toledo-stat-label">Peak Summer High</div>
+          </div>
+          <div class="toledo-stat reveal d2">
+            <div class="toledo-stat-num">5+</div>
+            <div class="toledo-stat-label">Months of Road Salt</div>
+          </div>
+          <div class="toledo-stat reveal d3">
+            <div class="toledo-stat-num">I-75</div>
+            <div class="toledo-stat-label">One of Ohio's Roughest Corridors</div>
+          </div>
+        </div>
+        <div style="margin-top:2rem;padding:1.5rem;background:var(--white);border:1px solid var(--border);border-radius:10px;" class="reveal">
+          <div style="font-family:'Raleway',sans-serif;font-weight:900;color:var(--ink);margin-bottom:.6rem;font-size:.95rem;">Pre-Winter &amp; Pre-Summer Check</div>
+          <p style="font-size:.84rem;color:var(--mid);line-height:1.7;">We recommend a full vehicle inspection before Toledo winters hit and again before summer. We'll check your battery, belts, brakes, cooling system, tires, and fluids — so you're not caught off guard when the temperature swings 90 degrees.</p>
+          <a href="tel:4194094304" class="btn-primary" style="display:inline-flex;margin-top:1.1rem;font-size:.85rem;padding:.7rem 1.4rem;"><svg><use href="#i-phone"/></svg> Book a Seasonal Inspection</a>
+        </div>
       </div>
     </div>
   </div>
